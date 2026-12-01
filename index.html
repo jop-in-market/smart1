@@ -1,0 +1,1085 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- إعدادات الترميز والتجاوب الكامل مع الموبايل وجميع الشاشات (Mobile-First) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الذكاء وسرعة البديهة (تحدي الترفيه والتسلية) | jop-in-market</title>
+  <meta name="description" content="اختبار ذكاء تفاعلي ممتع بأسئلة ومواقف واقعية خادعة من jop-in-market - اختبر تركيزك وسرعة بديهتك في أقل من دقيقة وتحدى أصحابك!" />
+
+  <!-- تحميل خط Cairo العربي العصري وخط Inter للبراند والأرقام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- تحميل مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- إعدادات Tailwind المخصصة للخطوط والحركات الناعمة -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            brand: ['Inter', 'Cairo', 'sans-serif'],
+          },
+          keyframes: {
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            fadeOut: {
+              '0%': { opacity: '1', transform: 'translateY(0)' },
+              '100%': { opacity: '0', transform: 'translateY(-10px)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(124, 58, 237, 0.38)' },
+              '50%': { boxShadow: '0 0 0 12px rgba(124, 58, 237, 0)' },
+            }
+          },
+          animation: {
+            'fade-slide-up': 'fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'fade-out': 'fadeOut 0.22s ease-in forwards',
+            'float-slow': 'floatSlow 3.5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.4s infinite',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-violet-50/85 via-white to-cyan-50/80 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-violet-200 selection:text-violet-950">
+
+  <!-- كانفاس القصاصات الاحتفالية (Confetti) يعمل عند ظهور النتيجة فقط بدون إعاقة اللمس -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50 hidden"></canvas>
+
+  <!-- خلفية زخرفية مبهجة مستوحاة من الأفكار والذكاء والتسلية -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
+    <div class="absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-violet-300/25 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-cyan-300/25 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 right-1/3 w-72 h-72 bg-amber-300/25 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- الحاوية الرئيسية للتطبيق -->
+  <div class="min-h-screen flex flex-col justify-between px-4 py-5 sm:py-8">
+
+    <!-- الشريط العلوي للبراند -->
+    <header class="w-full max-w-2xl mx-auto mb-4 sm:mb-6 flex items-center justify-between gap-3">
+      <a href="https://sites.google.com/view/job-in-market" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 bg-white/90 backdrop-blur-md border border-slate-200/80 px-4 py-2 rounded-2xl shadow-sm hover:shadow-md hover:border-violet-300 transition-all duration-200">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-sm">
+          <!-- أيقونة اللمبة / الذكاء -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </span>
+        <span class="font-brand font-extrabold text-base sm:text-lg tracking-tight text-slate-900" dir="ltr">jop-in-market</span>
+      </a>
+
+      <!-- شارة المجال -->
+      <div class="inline-flex items-center gap-1.5 text-xs font-bold text-violet-800 bg-violet-100/85 border border-violet-200/80 px-3 sm:px-3.5 py-1.5 rounded-full">
+        <span>🧠</span>
+        <span class="hidden sm:inline">ذكاء • سرعة بديهة • تسلية</span>
+        <span class="sm:hidden">تحدي الذكاء</span>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="w-full max-w-2xl mx-auto my-auto">
+
+      <!-- =========================================================
+           الشاشة 1: شاشة الترحيب (Welcome Screen)
+      ========================================================== -->
+      <section id="welcome-screen" class="bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-violet-900/5 p-6 sm:p-10 text-center animate-fade-slide-up">
+
+        <!-- أيقونة رئيسية متحركة -->
+        <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-br from-violet-600 via-cyan-500 to-amber-400 p-0.5 shadow-lg shadow-violet-500/25 animate-float-slow">
+          <div class="w-full h-full bg-white rounded-[22px] flex items-center justify-center text-4xl sm:text-5xl">
+            💡
+          </div>
+        </div>
+
+        <!-- شارة سريعة -->
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs sm:text-sm font-bold mb-4">
+          <span>⚡</span>
+          <span>تحدي الترفيه والتسلية • 90% بيقعوا في السؤال التالت!</span>
+        </div>
+
+        <!-- عنوان الاختبار -->
+        <h1 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight mb-4">
+          اختبار الذكاء وسرعة البديهة <span class="inline-block">🧠🚀</span>
+        </h1>
+
+        <!-- نبذة مشوقة في سطرين -->
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-7 font-medium">
+          7 مواقف وألغاز واقعية خفيفة بس فيها "كمين" صغير.. ركّز قبل ما تضغط عشان متتخدعش زي الباقيين!
+          فك عن نفسك في دقيقة واحدة، اعرف درجتك من 7، وتحدى أصحابك يجيبوا أعلى منك!
+        </p>
+
+        <!-- بطاقات معلومات سريعة -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-md mx-auto mb-8">
+          <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3 flex flex-col items-center justify-center gap-1">
+            <span class="text-xl">⏱️</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">دقيقة تسلية</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3 flex flex-col items-center justify-center gap-1">
+            <span class="text-xl">🧩</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">7 ألغاز واقعية</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3 flex flex-col items-center justify-center gap-1">
+            <span class="text-xl">🏆</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-700">درجة فورية</span>
+          </div>
+        </div>
+
+        <!-- زر بدء الاختبار الكبير -->
+        <button id="start-quiz-btn" type="button"
+                class="w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-l from-violet-600 via-indigo-600 to-cyan-600 hover:from-violet-700 hover:via-indigo-700 hover:to-cyan-700 text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-violet-600/30 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 animate-pulse-glow cursor-pointer">
+          <span>ابدأ التحدي الآن 🚀</span>
+        </button>
+
+        <p class="mt-4 text-xs text-slate-400 font-semibold">
+          بدون تسجيل • مجاني 100% • شامل الحلول وتفسير كل خدعة في الآخر 😉
+        </p>
+      </section>
+
+      <!-- =========================================================
+           الشاشة 2: شاشة الأسئلة (Quiz Screen)
+      ========================================================== -->
+      <section id="quiz-screen" class="hidden bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-violet-900/5 p-5 sm:p-8">
+
+        <!-- شريط التقدم العلوي -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between text-sm font-bold mb-2.5">
+            <span id="question-counter" class="text-violet-800 bg-violet-50 px-3 py-1 rounded-xl border border-violet-200/70">
+              السؤال 1 من 7
+            </span>
+            <span id="progress-percent" class="text-slate-500 font-brand font-bold text-xs sm:text-sm">
+              14%
+            </span>
+          </div>
+          <!-- المسار والشريط المتحرك بنعومة -->
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/70">
+            <div id="progress-bar"
+                 class="h-full rounded-full bg-gradient-to-l from-amber-400 via-cyan-500 to-violet-600 transition-all duration-500 ease-out"
+                 style="width: 14.28%;">
+            </div>
+          </div>
+        </div>
+
+        <!-- حاوية السؤال والاختيارات مع تأثيرات الانتقال -->
+        <div id="question-container" class="animate-fade-slide-up">
+          <div class="mb-6">
+            <span id="question-badge" class="inline-block text-xs font-extrabold text-cyan-800 bg-cyan-50 border border-cyan-200/70 px-3 py-1 rounded-full mb-3">
+              لغز واقعي
+            </span>
+            <h2 id="question-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed">
+              <!-- يتم حقن نص السؤال هنا -->
+            </h2>
+          </div>
+
+          <!-- قائمة الاختيارات (أ، ب، ج، د) -->
+          <div id="options-list" class="space-y-3" role="radiogroup" aria-label="اختيارات الإجابة">
+            <!-- يتم توليد الاختيارات برمجياً -->
+          </div>
+        </div>
+
+        <!-- شريط التنقل السفلي -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+          <button id="prev-btn" type="button"
+                  class="hidden inline-flex items-center gap-1.5 text-sm font-bold text-slate-500 hover:text-violet-700 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            <span>السؤال السابق</span>
+          </button>
+          <span class="text-xs text-slate-400 font-semibold mr-auto">اقرأ السؤال كويس.. مفيش استعجال 😉</span>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           الشاشة 2.5: شاشة التصحيح التشويقية (Analyzing Screen)
+      ========================================================== -->
+      <section id="analyzing-screen" class="hidden bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-violet-900/5 p-10 text-center animate-fade-slide-up">
+        <div class="w-16 h-16 mx-auto mb-5 rounded-full border-4 border-violet-100 border-t-violet-600 animate-spin"></div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">
+          بنصحح ورقة الذكاء ونحسب النتيجة... 🧠✨
+        </h2>
+        <p class="text-slate-500 text-sm sm:text-base font-medium">
+          يا ترى وقعت في الكمين ولا طلعت أينشتاين القعدة؟ ثواني وهتعرف!
+        </p>
+      </section>
+
+      <!-- =========================================================
+           الشاشة 3: شاشة النتيجة النهائية (Result Screen)
+      ========================================================== -->
+      <section id="result-screen" class="hidden space-y-5 animate-fade-slide-up">
+
+        <!-- بطاقة النتيجة الرئيسية -->
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-violet-900/5 overflow-hidden">
+
+          <!-- رأس النتيجة المتدرج حسب مستوى الذكاء -->
+          <div id="result-header" class="p-6 sm:p-8 text-center text-white bg-gradient-to-br from-violet-600 to-cyan-600 relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-36 h-36 bg-white/15 rounded-full blur-xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-black/10 rounded-full blur-xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+              <!-- شارة الدرجة الرقمية -->
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-black mb-4 border border-white/25">
+                <span>🎯 درجتك النهائية:</span>
+                <span id="result-score-badge" class="font-brand text-sm sm:text-base">7 / 7</span>
+                <span id="result-percent-badge" class="bg-white text-slate-900 px-2 py-0.5 rounded-full text-xs font-brand font-extrabold">100%</span>
+              </div>
+
+              <!-- إيموجي اللقب -->
+              <div id="result-emoji" class="text-5xl sm:text-6xl mb-3 drop-shadow-sm">🧠⚡</div>
+
+              <!-- اللقب بخط كبير ومميز -->
+              <h2 id="result-title" class="text-2xl sm:text-4xl font-black tracking-tight mb-1.5 drop-shadow-sm">
+                أينشتاين القعدة
+              </h2>
+              <p id="result-subtitle" class="text-white/95 text-base sm:text-lg font-bold">
+                (عبقري بدرجة امتياز • مفيش كمين بيعدي عليك!)
+              </p>
+            </div>
+          </div>
+
+          <!-- تفاصيل النتيجة -->
+          <div class="p-5 sm:p-8 space-y-6">
+
+            <!-- الوصف المرح وتحليل الأداء -->
+            <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-5">
+              <h3 class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-slate-900 mb-2.5">
+                <span>🔍</span>
+                <span>تقييم ذكائك وسرعة بديهتك:</span>
+              </h3>
+              <p id="result-description" class="text-slate-700 text-sm sm:text-base leading-loose font-medium">
+                <!-- يتم حقن الوصف هنا -->
+              </p>
+            </div>
+
+            <!-- نصيحة خفيفة ومرحة -->
+            <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-5">
+              <h3 class="flex items-center gap-2 text-base sm:text-lg font-extrabold text-amber-900 mb-2">
+                <span>☕</span>
+                <span>رسالة سريعة ليك:</span>
+              </h3>
+              <p id="result-tip" class="text-amber-900/90 text-sm sm:text-base leading-relaxed font-semibold">
+                <!-- يتم حقن الرسالة هنا -->
+              </p>
+            </div>
+
+            <!-- قسم مراجعة الإجابات وتفسير الخدعة في كل سؤال (قابل للفتح والغلق) -->
+            <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+              <button id="toggle-review-btn" type="button"
+                      class="w-full p-4 sm:p-5 flex items-center justify-between text-right hover:bg-slate-50 transition-colors cursor-pointer">
+                <span class="flex items-center gap-2 text-sm sm:text-base font-extrabold text-slate-800">
+                  <span>🧩</span>
+                  <span>شوف إجاباتك والحل الصحيح لكل لغز</span>
+                </span>
+                <svg id="review-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div id="answers-review-list" class="hidden border-t border-slate-100 p-4 sm:p-5 space-y-3 bg-slate-50/60">
+                <!-- يتم حقن بطاقات مراجعة الأسئلة برمجياً -->
+              </div>
+            </div>
+
+            <!-- أزرار المشاركة الفورية + زر المزيد من الاختبارات -->
+            <div class="pt-3 border-t border-slate-100 space-y-3">
+              <div class="text-center mb-3">
+                <p class="text-sm sm:text-base font-extrabold text-slate-800 mb-1">
+                  شارك نتيجتك وتحدى أصحابك وزمايلك! 🔥
+                </p>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                  ابعته على جروب الصحاب أو الشغل وشوف مين هيقع في فخ القهوة والكرواسون 😂👇
+                </p>
+              </div>
+
+              <!-- زر واتساب (أخضر) وزر فيسبوك (أزرق) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button id="whatsapp-share-btn" type="button"
+                        class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-md shadow-emerald-500/25 transition-all duration-200 cursor-pointer">
+                  <span>شارك نتيجتك على واتساب 📲</span>
+                </button>
+
+                <button id="facebook-copy-btn" type="button"
+                        class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#1877F2] hover:bg-[#1465d1] active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-md shadow-blue-500/25 transition-all duration-200 cursor-pointer">
+                  <span>انسخ النتيجة والرابط لنشرها على فيسبوك 📋</span>
+                </button>
+              </div>
+
+              <!-- زر لمزيد من الاختبارات يفتح رابط الموقع مباشرة -->
+              <a href="https://sites.google.com/view/job-in-market" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-l from-violet-600 to-cyan-600 hover:from-violet-700 hover:to-cyan-700 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-md shadow-violet-500/25 transition-all duration-200">
+                <span>لمزيد من الاختبارات الممتعة 🎯</span>
+                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- =========================================================
+             صندوق الدعوة لاتخاذ إجراء (CTA Box) الخاص بخدمات jop-in-market
+        ========================================================== -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-violet-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-violet-500/30">
+          <!-- إضاءات خلفية ناعمة -->
+          <div class="absolute -top-16 -left-16 w-48 h-48 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-right">
+            <div class="space-y-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/30 text-cyan-300 text-xs font-extrabold">
+                <span>🎁</span>
+                <span>أدوات وخدمات مجانية من jop-in-market</span>
+              </span>
+              <h3 class="text-lg sm:text-2xl font-black leading-snug text-white">
+                تقدر تحسب صافي مرتبك وتكلفه الساعه وتراجع علي الcv وخدمات كتير
+              </h3>
+              <p class="text-slate-300 text-xs sm:text-sm font-medium">
+                أدوات عملية ذكية تساعدك تطوّر مستقبلك المهني وتعرف قيمتك الحقيقية في سوق العمل بضغطة زر.
+              </p>
+            </div>
+
+            <a href="https://sites.google.com/view/job-in-market" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-l from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+              <span>ادخل على الأدوات الآن</span>
+              <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- زر إعادة الاختبار -->
+        <div class="text-center pt-1">
+          <button id="retake-quiz-btn" type="button"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white/90 hover:bg-white border border-slate-200 text-slate-700 hover:text-violet-700 font-bold text-sm shadow-sm hover:shadow transition-all duration-200 cursor-pointer">
+            <span>إعادة التحدي مرة أخرى 🔄</span>
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="w-full max-w-2xl mx-auto mt-6 text-center text-xs text-slate-500 font-semibold">
+      صُمم بحب لجمهور <span class="font-brand font-bold text-violet-700" dir="ltr">jop-in-market</span> • فك عن نفسك وتحدى أصحابك 🧠🚀
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       إشعار منبثق أنيق (Toast Notification) بدلاً من alert()
+  ========================================================== -->
+  <div id="toast-box"
+       role="status"
+       aria-live="polite"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[90%] max-w-sm">
+    <div id="toast-content"
+         class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center justify-center gap-2.5 text-sm font-bold text-center">
+      <span id="toast-icon">✅</span>
+      <span id="toast-message">تم النسخ بنجاح!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       المنطق البرمجي الكامل لاختبار الذكاء التفاعلي (JavaScript)
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. بيانات الأسئلة الـ 7 (ألغاز واقعية ذكية مع الإجابة الصحيحة والتفسير)
+      // ---------------------------------------------------------
+      const IQ_QUESTIONS = [
+        {
+          id: 1,
+          badge: 'لغز سرعة البديهة 🏃‍♂️',
+          text: 'دخلت سباق جري مع زمايلك في اليوم الرياضي، وقبل خط النهاية بشوية قدرت تسبق الشخص اللي في "المركز التاني".. يبقى إنت دلوقتي في المركز الكام؟',
+          explanation: 'لما تسبق اللي في المركز التاني إنت بتاخد مكانه (المركز التاني)، واللي في المركز الأول لسه قدامك عادي! 😉',
+          options: [
+            { id: '1a', text: 'المركز الأول طبعاً!', isCorrect: false },
+            { id: '1b', text: 'المركز التاني.', isCorrect: true },
+            { id: '1c', text: 'المركز التالت.', isCorrect: false },
+            { id: '1d', text: 'لسه في آخر السباق.', isCorrect: false }
+          ]
+        },
+        {
+          id: 2,
+          badge: 'لغز الأسانسير والعمارة 🏢',
+          text: 'موظف ساكن في الدور العاشر، كل يوم الصبح بينزل بالأسانسير للأرضي، بس بالليل بيطلع بالأسانسير للدور السابع بس ويكمل الـ 3 أدوار الباقيين على السلم.. إلا لو الدنيا بتمطر أو معاه حد في الأسانسير بيطلع للعاشر عادي! إيه السبب؟',
+          explanation: 'لأنه قصير ومش بيطول غير زرار الدور السابع، لكن لو بتمطر بيستخدم الشمسية، ولو معاه حد بيخليه يدوسله على العاشر! ☂️',
+          options: [
+            { id: '2a', text: 'عامل دايت وبيحب يلعب رياضة بعد الشغل.', isCorrect: false },
+            { id: '2b', text: 'قصير ومش بيطول زرار الدور العاشر (إلا بالشمسية أو بمساعدة حد!).', isCorrect: true },
+            { id: '2c', text: 'زرار الدور العاشر بيعلق بالليل من الضغط.', isCorrect: false },
+            { id: '2d', text: 'بيخاف يفضل لوحده في الأسانسير فوق الدور السابع.', isCorrect: false }
+          ]
+        },
+        {
+          id: 3,
+          badge: 'كمين الكافيه والقهوة ☕',
+          text: 'دخلت كافيه طلبت كوباية قهوة وكرواسون، الحساب طلع 110 جنيه.. لو عرفت إن القهوة أغلى من الكرواسون بـ 100 جنيه، يبقى سعر الكرواسون كام؟',
+          explanation: 'لو الكرواسون بـ 5 جنيه، تبقى القهوة بـ 105 جنيه (أغلى بـ 100 جنيه) ومجموعهم 110.. أما لو كان بـ 10 جنيه كانت القهوة هتبقى بـ 110 والمجموع 120! ☕',
+          options: [
+            { id: '3a', text: '10 جنيه.', isCorrect: false },
+            { id: '3b', text: '5 جنيه.', isCorrect: true },
+            { id: '3c', text: '15 جنيه.', isCorrect: false },
+            { id: '3d', text: '20 جنيه.', isCorrect: false }
+          ]
+        },
+        {
+          id: 4,
+          badge: 'لغز الدكتور والوقت 💊',
+          text: 'روحت لدكتور كتبلك 3 حبايات دواء، وقالك تاخد حباية كل "نص ساعة" بالظبط.. هتاخد وقت قد إيه من أول حباية لحد ما تخلص الـ 3 حبايات؟',
+          explanation: 'بتاخد الحباية الأولى دلوقتي (الدقيقة 0)، والتانية بعد نص ساعة، والتالتة بعد ساعة واحدة بالظبط! ⏱️',
+          options: [
+            { id: '4a', text: 'ساعة ونص.', isCorrect: false },
+            { id: '4b', text: 'ساعة واحدة بس.', isCorrect: true },
+            { id: '4c', text: 'ساعتين.', isCorrect: false },
+            { id: '4d', text: 'نص ساعة.', isCorrect: false }
+          ]
+        },
+        {
+          id: 5,
+          badge: 'أزمة النور القاطع الصبح 🧦',
+          text: 'النور قطع الصبح وإنت مستعجل، وفي الدرج قدامك 10 فردات شراب أسود و10 فردات شراب أبيض متلخبطين.. أقل عدد فردات تسحبه وإنت مغمض عشان تضمن 100% إن معاك فردتين من نفس اللون كام؟',
+          explanation: 'في أسوأ الظروف هتطلع أول فردة أسود والتانية أبيض، فالفردة التالتة أكيد هتطابق واحدة منهم ويبقى معاك جوز كامل! 🧦',
+          options: [
+            { id: '5a', text: 'فردتين بس.', isCorrect: false },
+            { id: '5b', text: '3 فردات.', isCorrect: true },
+            { id: '5c', text: '11 فردة.', isCorrect: false },
+            { id: '5d', text: '12 فردة.', isCorrect: false }
+          ]
+        },
+        {
+          id: 6,
+          badge: 'لغز خط الإنتاج والمصنع 🏭',
+          text: 'لو 5 ماكينات في مصنع بيغلفوا 5 كراتين في 5 دقايق.. يبقى 100 ماكينة يغلفوا 100 كرتونة في كام دقيقة؟',
+          explanation: 'كل ماكينة بتغلف كرتونة واحدة في 5 دقايق، فلما نشغّل 100 ماكينة مع بعض هيطلعوا 100 كرتونة في نفس الـ 5 دقايق! 🏭',
+          options: [
+            { id: '6a', text: '100 دقيقة.', isCorrect: false },
+            { id: '6b', text: '5 دقايق برضه.', isCorrect: true },
+            { id: '6c', text: '20 دقيقة.', isCorrect: false },
+            { id: '6d', text: 'دقيقة واحدة.', isCorrect: false }
+          ]
+        },
+        {
+          id: 7,
+          badge: 'سؤال التركيز الأخير 📅',
+          text: 'فيه شهور في السنة فيها 31 يوم، وشهور فيها 30 يوم.. تفتكر كام شهر في السنة فيهم 28 يوم؟',
+          explanation: 'السؤال قال "فيهم 28 يوم" مش "28 يوم فقط".. وكل شهور السنة الـ 12 بيعدي عليهم يوم 28 عادي جداً! 😂',
+          options: [
+            { id: '7a', text: 'شهر واحد (فبراير).', isCorrect: false },
+            { id: '7b', text: 'كل الـ 12 شهر!', isCorrect: true },
+            { id: '7c', text: '4 شهور.', isCorrect: false },
+            { id: '7d', text: '6 شهور.', isCorrect: false }
+          ]
+        }
+      ];
+
+      // ---------------------------------------------------------
+      // 2. مستويات النتائج الـ 4 بناءً على الدرجة (من 0 إلى 7)
+      // ---------------------------------------------------------
+      const RESULT_TIERS = [
+        {
+          minScore: 7,
+          maxScore: 7,
+          title: 'أينشتاين القعدة',
+          subtitle: '(عبقري بدرجة امتياز • مفيش كمين بيعدي عليك!)',
+          shareTitle: 'أينشتاين القعدة 🧠⚡',
+          emoji: '🧠⚡',
+          headerGradient: 'from-violet-600 via-indigo-600 to-cyan-600',
+          description: 'بسم الله ما شاء الله! إنت جبت الدرجة النهائية 7 من 7 وموقعتش ولا في خدعة واحدة! عقلك شغال بسرعة البرق وبهدوء تام، بتقرأ ما بين السطور ومبتندفعش ورا أول إجابة تخطر على بالك. الناس اللي زيك هما اللي بيحلوا أصعب المشاكل في الشغل والحياة بينما غيرهم لسه بيقرأ السؤال!',
+          tip: 'بما إن تركيزك في السما كده، شارك النتيجة فوراً وتحدى أصحابك.. بس جهّز نفسك عشان فيه ناس هتحلف إنك غشيتها من جوجل 😂🔥'
+        },
+        {
+          minScore: 5,
+          maxScore: 6,
+          title: 'دماغ ألماني شغالة بالليزر',
+          subtitle: '(لماح وسريع البديهة من الطراز الأول)',
+          shareTitle: 'دماغ ألماني شغالة بالليزر 🎯🔥',
+          emoji: '🎯🔥',
+          headerGradient: 'from-emerald-600 via-teal-600 to-cyan-600',
+          description: 'عاش بجد! نتيجتك ممتازة وبتثبت إن عندك سرعة بديهة وملاحظة قوية جداً. قدرت تفادي أغلب الكمائن اللي بيقع فيها 90% من الناس، وممكن يكون فاتك لغز أو اتنين بس من باب السرعة والحماس مش أكتر. إنت فعلاً "دماغ متكلفة" ومينفعش حد يضحك عليك بسهولة!',
+          tip: 'افتح مراجعة الإجابات تحت عشان تعرف الكمين الصغير اللي عدى عليك، وبعدها ابعت التحدي لصاحبك اللي دايماً بيقول إنه أذكى واحد في الشلة 😉👇'
+        },
+        {
+          minScore: 3,
+          maxScore: 4,
+          title: 'ذكي بالفطرة.. بس محتاج قهوة!',
+          subtitle: '(عقلك حلو بس الاستعجال خانك في كام كمين)',
+          shareTitle: 'ذكي بالفطرة بس محتاج قهوة ☕😉',
+          emoji: '☕😉',
+          headerGradient: 'from-amber-500 via-orange-600 to-rose-500',
+          description: 'إنت شخص ذكي وعملي، بس واضح إنك دخلت الاختبار وإنت لسه مشربتش قهوتك أو كنت مستعجل شوية! لقطت كام فكرة بذكاء، ووقعت في الكمائن النفسية الشهيرة اللي اتعملت مخصوص عشان تخدع العقل السريع. وده طبيعي جداً لأن الأسئلة دي معمولة عشان تضحكنا وتنشّط الدماغ!',
+          tip: 'شوف الحلول الصحيحة تحت وهتضحك على نفسك في كام سؤال 😂.. وبعدها جرب تبعت الاختبار لزمايلك عشان تشوفهم بيقعوا في نفس الكمين!'
+        },
+        {
+          minScore: 0,
+          maxScore: 2,
+          title: 'نجم الكوميديا والنية الصافية',
+          subtitle: '(بتجاوب بقلبك ومش بتحب اللف والدوران!)',
+          shareTitle: 'نجم الكوميديا والنية الصافية 😂❤️',
+          emoji: '😂❤️',
+          headerGradient: 'from-fuchsia-600 via-pink-600 to-rose-600',
+          description: 'يا سيدي إنت إنسان سالك وبسيط وبتاخد الكلام على نيتك الصافية، والأسئلة دي أصلاً كلها ألغاز وخدع ومقالب! وجودك في أي قعدة بيدي بهجة وطاقة حلوة، ومش لازم كل حاجة تبقى حسابات وألغاز.. كفاية إنك ضحكت واستمتعت باللعبة!',
+          tip: 'افتح مراجعة الحلول تحت عشان تعرف "الزتونة" بتاعة كل لغز، واعمل نفسك فاهمهم من الأول وروّح اسألهم لأصحابك في الشغل دلوقتي حالا 😂🔥'
+        }
+      ];
+
+      const DISPLAY_LETTERS = ['أ', 'ب', 'ج', 'د'];
+      const FALLBACK_SITE_URL = 'https://sites.google.com/view/job-in-market';
+
+      // ---------------------------------------------------------
+      // 3. حالة التطبيق (Application State)
+      // ---------------------------------------------------------
+      let currentQuestionIndex = 0;
+      let userSelections = []; // تخزين كائن الاختيار الذي نقر عليه المستخدم لكل سؤال
+      let shuffledQuestions = [];
+      let currentScore = 0;
+      let currentTier = null;
+      let isTransitioning = false;
+      let toastTimeout = null;
+
+      // ---------------------------------------------------------
+      // 4. ربط عناصر واجهة المستخدم (DOM Elements)
+      // ---------------------------------------------------------
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const quizScreen = document.getElementById('quiz-screen');
+      const analyzingScreen = document.getElementById('analyzing-screen');
+      const resultScreen = document.getElementById('result-screen');
+
+      const startQuizBtn = document.getElementById('start-quiz-btn');
+      const prevBtn = document.getElementById('prev-btn');
+      const retakeQuizBtn = document.getElementById('retake-quiz-btn');
+
+      const questionCounterEl = document.getElementById('question-counter');
+      const progressPercentEl = document.getElementById('progress-percent');
+      const progressBarEl = document.getElementById('progress-bar');
+      const questionContainerEl = document.getElementById('question-container');
+      const questionBadgeEl = document.getElementById('question-badge');
+      const questionTextEl = document.getElementById('question-text');
+      const optionsListEl = document.getElementById('options-list');
+
+      const resultHeaderEl = document.getElementById('result-header');
+      const resultScoreBadgeEl = document.getElementById('result-score-badge');
+      const resultPercentBadgeEl = document.getElementById('result-percent-badge');
+      const resultEmojiEl = document.getElementById('result-emoji');
+      const resultTitleEl = document.getElementById('result-title');
+      const resultSubtitleEl = document.getElementById('result-subtitle');
+      const resultDescriptionEl = document.getElementById('result-description');
+      const resultTipEl = document.getElementById('result-tip');
+
+      const toggleReviewBtn = document.getElementById('toggle-review-btn');
+      const reviewChevron = document.getElementById('review-chevron');
+      const answersReviewListEl = document.getElementById('answers-review-list');
+
+      const whatsappShareBtn = document.getElementById('whatsapp-share-btn');
+      const facebookCopyBtn = document.getElementById('facebook-copy-btn');
+
+      const toastBox = document.getElementById('toast-box');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastMessage = document.getElementById('toast-message');
+      const confettiCanvas = document.getElementById('confetti-canvas');
+
+      // ---------------------------------------------------------
+      // 5. الدوال المساعدة (Utilities)
+      // ---------------------------------------------------------
+
+      /**
+       * خلط مصفوفة عشوائياً بخوارزمية Fisher-Yates
+       * حتى لا يظهر الحل الصحيح في نفس الترتيب كل مرة
+       */
+      function shuffleArray(array) {
+        const copy = array.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      /**
+       * عرض إشعار منبثق (Toast) أنيق بدلاً من alert()
+       */
+      function showToast(message, icon = '✅') {
+        try {
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastIcon.textContent = icon;
+          toastMessage.textContent = message;
+
+          toastBox.classList.remove('opacity-0', 'translate-y-4');
+          toastBox.classList.add('opacity-100', 'translate-y-0');
+
+          toastTimeout = setTimeout(() => {
+            toastBox.classList.remove('opacity-100', 'translate-y-0');
+            toastBox.classList.add('opacity-0', 'translate-y-4');
+          }, 3200);
+        } catch (err) {
+          console.error('Toast error:', err);
+        }
+      }
+
+      /**
+       * الحصول على رابط الصفحة الحالي بشكل آمن للمشاركة
+       * وفي حال التشغيل المحلي أو داخل معاينة iFrame يتم استخدام رابط الموقع الرسمي
+       */
+      function getShareableUrl() {
+        try {
+          const href = window.location.href || '';
+          if (href.startsWith('http://') || href.startsWith('https://')) {
+            if (!href.includes('localhost') && !href.includes('127.0.0.1') && !href.includes('usercontent')) {
+              return href;
+            }
+          }
+          return FALLBACK_SITE_URL;
+        } catch (err) {
+          return FALLBACK_SITE_URL;
+        }
+      }
+
+      /**
+       * بناء نص المشاركة الجاهز لواتساب وفيسبوك بالدرجة واللقب
+       */
+      function buildShareText(tier, score, total) {
+        const pageUrl = getShareableUrl();
+        return `نتيجتي في اختبار [الذكاء وسرعة البديهة] طلعت (${tier.shareTitle}) وجبت ${score} من ${total}! تقدر تجيب أعلى مني؟ جرب من هنا 👇\n${pageUrl}`;
+      }
+
+      /**
+       * نسخ النص للحافظة باستخدام document.execCommand('copy')
+       * لضمان العمل الموثوق داخل iFrame والمتصفحات المختلفة
+       */
+      function copyTextToClipboard(text) {
+        try {
+          const textArea = document.createElement('textarea');
+          textArea.value = text;
+          textArea.setAttribute('readonly', '');
+          textArea.style.position = 'fixed';
+          textArea.style.top = '-9999px';
+          textArea.style.left = '-9999px';
+          document.body.appendChild(textArea);
+
+          textArea.focus();
+          textArea.select();
+          textArea.setSelectionRange(0, textArea.value.length);
+
+          const successful = document.execCommand('copy');
+          document.body.removeChild(textArea);
+          return successful;
+        } catch (err) {
+          console.error('Clipboard copy failed:', err);
+          return false;
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 6. منطق تشغيل الاختبار وعرض الأسئلة
+      // ---------------------------------------------------------
+
+      /**
+       * بدء الاختبار أو إعادته من البداية
+       */
+      function startQuiz() {
+        try {
+          currentQuestionIndex = 0;
+          userSelections = new Array(IQ_QUESTIONS.length).fill(null);
+          currentScore = 0;
+          currentTier = null;
+          isTransitioning = false;
+
+          // إغلاق قسم مراجعة الإجابات عند إعادة البدء
+          answersReviewListEl.classList.add('hidden');
+          reviewChevron.classList.remove('rotate-180');
+
+          // خلط الاختيارات داخل كل سؤال عشوائياً
+          shuffledQuestions = IQ_QUESTIONS.map((q) => ({
+            ...q,
+            options: shuffleArray(q.options)
+          }));
+
+          welcomeScreen.classList.add('hidden');
+          resultScreen.classList.add('hidden');
+          analyzingScreen.classList.add('hidden');
+          quizScreen.classList.remove('hidden');
+
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          console.error('Error starting quiz:', err);
+          showToast('حدث خطأ بسيط، جرب تبدأ تاني.', '⚠️');
+        }
+      }
+
+      /**
+       * عرض السؤال الحالي وتحديث شريط التقدم
+       */
+      function renderQuestion() {
+        const question = shuffledQuestions[currentQuestionIndex];
+        const total = shuffledQuestions.length;
+        const stepNumber = currentQuestionIndex + 1;
+        const progressPercent = Math.round((stepNumber / total) * 100);
+
+        // تحديث شريط التقدم والعداد
+        questionCounterEl.textContent = `السؤال ${stepNumber} من ${total}`;
+        progressPercentEl.textContent = `${progressPercent}%`;
+        progressBarEl.style.width = `${(stepNumber / total) * 100}%`;
+
+        // إظهار أو إخفاء زر الرجوع للسؤال السابق
+        if (currentQuestionIndex > 0) {
+          prevBtn.classList.remove('hidden');
+        } else {
+          prevBtn.classList.add('hidden');
+        }
+
+        // إعادة تفعيل حركة دخول السؤال بنعومة
+        questionContainerEl.classList.remove('animate-fade-slide-up', 'animate-fade-out');
+        void questionContainerEl.offsetWidth;
+        questionContainerEl.classList.add('animate-fade-slide-up');
+
+        // تحديث النصوص
+        questionBadgeEl.textContent = question.badge;
+        questionTextEl.textContent = question.text;
+
+        // بناء أزرار الاختيارات الأربعة
+        optionsListEl.innerHTML = '';
+        const previousChoice = userSelections[currentQuestionIndex];
+
+        question.options.forEach((option, index) => {
+          const displayLetter = DISPLAY_LETTERS[index];
+          const isSelected = previousChoice && previousChoice.id === option.id;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+          btn.className = [
+            'w-full text-right p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200',
+            'flex items-start gap-3.5 group cursor-pointer active:scale-[0.98]',
+            isSelected
+              ? 'border-violet-600 bg-violet-50/85 shadow-md shadow-violet-500/10'
+              : 'border-slate-200/90 bg-white hover:border-violet-400 hover:bg-violet-50/40 hover:shadow-sm'
+          ].join(' ');
+
+          const badge = document.createElement('span');
+          badge.className = [
+            'w-9 h-9 shrink-0 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center transition-colors duration-200 mt-0.5',
+            isSelected
+              ? 'bg-violet-600 text-white'
+              : 'bg-slate-100 text-slate-700 group-hover:bg-violet-600 group-hover:text-white'
+          ].join(' ');
+          badge.textContent = displayLetter;
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'text-sm sm:text-base font-bold text-slate-800 leading-relaxed flex-1';
+          textSpan.textContent = option.text;
+
+          btn.appendChild(badge);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener('click', () => handleOptionSelect(option, btn, badge));
+          optionsListEl.appendChild(btn);
+        });
+      }
+
+      /**
+       * معالجة اختيار المستخدم لإجابة والانتقال السلس للسؤال التالي
+       */
+      function handleOptionSelect(selectedOption, clickedBtn, badgeEl) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        userSelections[currentQuestionIndex] = selectedOption;
+
+        // إبراز الزر المختار بصرياً قبل الانتقال
+        const allButtons = optionsListEl.querySelectorAll('button');
+        allButtons.forEach((b) => {
+          b.classList.remove('border-violet-600', 'bg-violet-50/85', 'shadow-md');
+          b.classList.add('border-slate-200/90', 'bg-white');
+        });
+        clickedBtn.classList.remove('border-slate-200/90', 'bg-white');
+        clickedBtn.classList.add('border-violet-600', 'bg-violet-50/90', 'shadow-md', 'shadow-violet-500/15');
+        badgeEl.classList.remove('bg-slate-100', 'text-slate-700');
+        badgeEl.classList.add('bg-violet-600', 'text-white');
+
+        setTimeout(() => {
+          questionContainerEl.classList.remove('animate-fade-slide-up');
+          questionContainerEl.classList.add('animate-fade-out');
+
+          setTimeout(() => {
+            if (currentQuestionIndex < shuffledQuestions.length - 1) {
+              currentQuestionIndex++;
+              renderQuestion();
+              isTransitioning = false;
+            } else {
+              showAnalyzingThenResult();
+            }
+          }, 210);
+        }, 220);
+      }
+
+      /**
+       * الرجوع للسؤال السابق
+       */
+      function goToPreviousQuestion() {
+        if (isTransitioning || currentQuestionIndex <= 0) return;
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+
+      // ---------------------------------------------------------
+      // 7. حساب النتيجة وعرضها مع مراجعة الإجابات
+      // ---------------------------------------------------------
+
+      /**
+       * حساب مجموع الإجابات الصحيحة وتحديد اللقب المناسب
+       */
+      function calculateIQResult() {
+        let score = 0;
+        userSelections.forEach((selection) => {
+          if (selection && selection.isCorrect) {
+            score++;
+          }
+        });
+
+        const tier =
+          RESULT_TIERS.find((t) => score >= t.minScore && score <= t.maxScore) ||
+          RESULT_TIERS[RESULT_TIERS.length - 1];
+
+        return { score, tier };
+      }
+
+      /**
+       * إظهار شاشة التصحيح السريع ثم الانتقال لشاشة النتيجة
+       */
+      function showAnalyzingThenResult() {
+        quizScreen.classList.add('hidden');
+        analyzingScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        setTimeout(() => {
+          analyzingScreen.classList.add('hidden');
+          renderResult();
+          isTransitioning = false;
+        }, 750);
+      }
+
+      /**
+       * عرض شاشة النتيجة النهائية وبطاقات تفسير الحلول
+       */
+      function renderResult() {
+        try {
+          const total = shuffledQuestions.length;
+          const { score, tier } = calculateIQResult();
+          currentScore = score;
+          currentTier = tier;
+
+          const percent = Math.round((score / total) * 100);
+
+          resultHeaderEl.className = `p-6 sm:p-8 text-center text-white bg-gradient-to-br ${tier.headerGradient} relative overflow-hidden`;
+          resultScoreBadgeEl.textContent = `${score} من ${total}`;
+          resultPercentBadgeEl.textContent = `${percent}%`;
+          resultEmojiEl.textContent = tier.emoji;
+          resultTitleEl.textContent = tier.title;
+          resultSubtitleEl.textContent = tier.subtitle;
+          resultDescriptionEl.textContent = tier.description;
+          resultTipEl.textContent = tier.tip;
+
+          // بناء قائمة مراجعة الإجابات والحلول الذكية
+          answersReviewListEl.innerHTML = '';
+          shuffledQuestions.forEach((question, index) => {
+            const chosen = userSelections[index];
+            const correctOption = question.options.find((o) => o.isCorrect);
+            const isRight = chosen && chosen.isCorrect;
+
+            const card = document.createElement('div');
+            card.className = `p-4 rounded-2xl border ${
+              isRight
+                ? 'bg-emerald-50/70 border-emerald-200/80'
+                : 'bg-rose-50/70 border-rose-200/80'
+            }`;
+
+            const statusBadge = isRight
+              ? '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">إجابة صح ✅</span>'
+              : '<span class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">وقعت في الكمين 😅</span>';
+
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold text-slate-500">سؤال ${index + 1} • ${question.badge}</span>
+                ${statusBadge}
+              </div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2 leading-relaxed">${question.text}</p>
+              <div class="text-xs sm:text-sm space-y-1">
+                ${
+                  !isRight && chosen
+                    ? `<p class="text-rose-700 font-bold">إجابتك: <span class="font-semibold">${chosen.text}</span></p>`
+                    : ''
+                }
+                <p class="text-emerald-800 font-extrabold">الحل الصحيح: <span>${correctOption ? correctOption.text : ''}</span></p>
+                <p class="text-slate-600 font-medium pt-1 leading-relaxed">💡 ${question.explanation}</p>
+              </div>
+            `;
+            answersReviewListEl.appendChild(card);
+          });
+
+          resultScreen.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          // إطلاق الاحتفال عند ظهور النتيجة
+          launchConfetti();
+        } catch (err) {
+          console.error('Error rendering result:', err);
+          showToast('حدثت مشكلة أثناء عرض النتيجة، جرب مرة أخرى.', '⚠️');
+        }
+      }
+
+      /**
+       * فتح وإغلاق قسم مراجعة الإجابات والحلول
+       */
+      function toggleAnswersReview() {
+        const isHidden = answersReviewListEl.classList.contains('hidden');
+        if (isHidden) {
+          answersReviewListEl.classList.remove('hidden');
+          reviewChevron.classList.add('rotate-180');
+        } else {
+          answersReviewListEl.classList.add('hidden');
+          reviewChevron.classList.remove('rotate-180');
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 8. أزرار المشاركة الفورية (واتساب وفيسبوك)
+      // ---------------------------------------------------------
+
+      /**
+       * فتح واتساب برسالة النتيجة الجاهزة ورابط الصفحة
+       */
+      function handleWhatsAppShare() {
+        if (!currentTier) return;
+        try {
+          const text = buildShareText(currentTier, currentScore, shuffledQuestions.length);
+          const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          console.error('WhatsApp share error:', err);
+          showToast('تعذر فتح واتساب، يمكنك نسخ النتيجة بدلاً من ذلك.', '⚠️');
+        }
+      }
+
+      /**
+       * نسخ النتيجة والرابط للحافظة فوراً لنشرها على فيسبوك
+       */
+      function handleFacebookCopy() {
+        if (!currentTier) return;
+        const text = buildShareText(currentTier, currentScore, shuffledQuestions.length);
+        const copied = copyTextToClipboard(text);
+
+        if (copied) {
+          showToast('تم نسخ درجتك والرابط بنجاح! الصقهم الآن في بوست على فيسبوك 🎉', '📋');
+        } else {
+          showToast('لم نتمكن من النسخ تلقائياً، جرب مرة أخرى.', '⚠️');
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 9. تأثير القصاصات الاحتفالية المتجاوب (Responsive Confetti)
+      // ---------------------------------------------------------
+      function launchConfetti() {
+        try {
+          const ctx = confettiCanvas.getContext('2d');
+          if (!ctx) return;
+
+          confettiCanvas.classList.remove('hidden');
+
+          function resizeCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+          }
+          resizeCanvas();
+
+          const colors = ['#7C3AED', '#06B6D4', '#F59E0B', '#10B981', '#EC4899', '#3B82F6'];
+          const particles = Array.from({ length: 80 }, () => ({
+            x: Math.random() * confettiCanvas.width,
+            y: Math.random() * -confettiCanvas.height * 0.6,
+            w: Math.random() * 8 + 5,
+            h: Math.random() * 5 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 3.2,
+            vy: Math.random() * 3.5 + 2.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            opacity: 1
+          }));
+
+          const startTime = Date.now();
+          const duration = 2800;
+
+          window.addEventListener('resize', resizeCanvas);
+
+          function animate() {
+            const elapsed = Date.now() - startTime;
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            particles.forEach((p) => {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vRot;
+
+              if (elapsed > duration * 0.65) {
+                p.opacity = Math.max(0, 1 - (elapsed - duration * 0.65) / (duration * 0.35));
+              }
+
+              ctx.save();
+              ctx.globalAlpha = p.opacity;
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            });
+
+            if (elapsed < duration) {
+              requestAnimationFrame(animate);
+            } else {
+              ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+              confettiCanvas.classList.add('hidden');
+              window.removeEventListener('resize', resizeCanvas);
+            }
+          }
+
+          requestAnimationFrame(animate);
+        } catch (err) {
+          console.error('Confetti error:', err);
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 10. ربط الأحداث الرئيسية
+      // ---------------------------------------------------------
+      startQuizBtn.addEventListener('click', startQuiz);
+      prevBtn.addEventListener('click', goToPreviousQuestion);
+      retakeQuizBtn.addEventListener('click', startQuiz);
+      toggleReviewBtn.addEventListener('click', toggleAnswersReview);
+      whatsappShareBtn.addEventListener('click', handleWhatsAppShare);
+      facebookCopyBtn.addEventListener('click', handleFacebookCopy);
+    })();
+  </script>
+</body>
+</html>
+```
